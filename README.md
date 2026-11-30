@@ -15,6 +15,20 @@
 
 ---
 
+## 直接玩
+
+| | |
+|---|---|
+| **网页** | <https://hhxpoint.github.io/healing/> —— 点开就玩，不用装东西 |
+| **Windows** | 到 [Releases](https://github.com/hhxpoint/healing/releases) 下载 `healing-win64-1.0.0.zip`，解压后双击 `涂色山谷.exe` |
+
+网页版每次推 `main` 自动构建部署；客户端是绿色版，280 MB（Electron 运行时占大头），
+不需要装 Node、不联网、不写注册表。
+
+> 首次进入要画地形、堆云、烧远山，几秒到几十秒，看显卡。之后就有缓存了。
+
+---
+
 ## 玩法（30 秒看懂）
 
 | | |
