@@ -1,4 +1,4 @@
-name: Deploy Painted Valley to GitHub Pages
+name: Build and publish the valley
 
 on:
   push:
