@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>涂色山谷 · Painted valley</title>
+    <link rel="icon" href="data:," />
+    <style>
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        overflow: hidden;
+        background: #dfeaf0;
+        color: #24323a;
+        font: 15px/1.4 Georgia, 'Times New Roman', serif;
+        user-select: none;
+      }
+      canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+      #loading,
+      #start {
+        position: fixed;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        letter-spacing: 0.06em;
+        pointer-events: none;
+      }
+      #loading {
+        background: #dfeaf0;
+      }
+      #start {
+        display: none;
+        align-content: end;
+        padding-bottom: 9vh;
+        color: #fff;
+        text-shadow: 0 1px 10px rgba(20, 50, 80, 0.55);
+      }
+      #start b {
+        display: block;
+        font-size: 19px;
+        font-weight: normal;
+      }
+      #start span {
+        display: block;
+        margin-top: 4px;
+        font-size: 13px;
+        opacity: 0.85;
+        text-align: center;
+      }
+      #note {
+        position: fixed;
+        top: 7vh;
+        left: 0;
+        right: 0;
+        text-align: center;
+        font-size: 19px;
+        letter-spacing: 0.06em;
+        color: #fff;
+        text-shadow: 0 1px 10px rgba(20, 50, 80, 0.55);
+        opacity: 0;
+        transition: opacity 0.6s;
+        pointer-events: none;
+      }
+      #note.on {
+        opacity: 1;
+        transition: opacity 0.15s;
+      }
+      .ready:not(.playing) #start {
+        display: grid;
+      }
+
+      /* ---- 玩法层 ---- */
+      #quest {
+        position: fixed;
+        right: 3.2vh;
+        top: 3vh;
+        font-size: 13px;
+        letter-spacing: 0.22em;
+        color: #fff;
+        text-shadow: 0 1px 16px rgba(8, 26, 44, 1), 0 0 5px rgba(8, 26, 44, 0.85);
+        opacity: 0;
+        transition: opacity 1.2s;
+        pointer-events: none;
+        padding: 9px 15px 10px;
+        border-radius: 12px;
+        background: rgba(18, 40, 58, 0.22);
+        box-shadow: 0 6px 24px rgba(12, 30, 46, 0.16);
+        backdrop-filter: blur(3px);
+      }
+      .ready #quest {
+        opacity: 0.95;
+      }
+      #quest .carry {
+        margin-top: 7px;
+        font-size: 12px;
+        letter-spacing: 0.18em;
+        opacity: 0.72;
+      }
+      #quest .carry span {
+        font-size: 16px;
+        letter-spacing: 0.04em;
+        opacity: 1;
+      }
+      #quest b {
+        font-weight: normal;
+        font-size: 26px;
+        letter-spacing: 0.04em;
+        vertical-align: -2px;
+      }
+      #quest i {
+        font-style: normal;
+        opacity: 0.72;
+        margin-left: 4px;
+      }
+      #prompt {
+        position: fixed;
+        left: 50%;
+        bottom: 24vh;
+        transform: translate(-50%, 6px);
+        padding: 5px 15px;
+        border: 1px solid rgba(255, 255, 255, 0.34);
+        border-radius: 20px;
+        background: rgba(24, 44, 62, 0.22);
+        backdrop-filter: blur(3px);
+        font-size: 12px;
+        letter-spacing: 0.22em;
+        color: #fff;
+        text-shadow: 0 1px 10px rgba(10, 30, 50, 0.7);
+        opacity: 0;
+        transition: opacity 0.35s, transform 0.35s;
+        pointer-events: none;
+        white-space: nowrap;
+      }
+      #prompt.on {
+        opacity: 0.96;
+        transform: translate(-50%, 0);
+      }
+      #say {
+        position: fixed;
+        left: 50%;
+        bottom: 15vh;
+        transform: translate(-50%, 10px);
+        max-width: min(74vw, 620px);
+        text-align: center;
+        font-size: 16px;
+        line-height: 2;
+        letter-spacing: 0.08em;
+        color: #fff;
+        text-shadow: 0 1px 14px rgba(10, 30, 50, 0.9), 0 0 4px rgba(10, 30, 50, 0.45);
+        opacity: 0;
+        transition: opacity 1s, transform 1s;
+        pointer-events: none;
+      }
+      #say.on {
+        opacity: 1;
+        transform: translate(-50%, 0);
+      }
+      :not(.playing) #say {
+        opacity: 0 !important;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="view"></canvas>
+    <div id="start">
+      <div>
+        <b>点击走进山谷</b>
+        <span>W A S D 走 · Shift 奔 · V 第一人称 · T 换时辰 · E 停下看看</span>
+      </div>
+    </div>
+    <div id="note"></div>
+    <div id="quest">
+      <div><b id="lcount">0</b> <i>/ 7 灯</i></div>
+      <div class="carry"><span id="ccount">0</span> 束光在手</div>
+    </div>
+    <div id="prompt"></div>
+    <div id="say"></div>
+    <div id="loading">涂色山谷</div>
+    <script type="module" src="./src/valley/main.js"></script>
+  </body>
+</html>
