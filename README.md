@@ -159,6 +159,15 @@ tools/             无头截图、帧率、冷启动等工具（原作）
 
 ---
 
+<!-- project-chart:start -->
+
+## Project Composition
+
+<a href="assets/project-composition.svg"><img src="assets/project-composition.svg" alt="File type composition of hhxpoint/healing" width="100%"></a>
+
+<sub>104 files by type · snapshot 2026-12-02</sub>
+<!-- project-chart:end -->
+
 ## 许可与致谢
 
 - 代码 **MIT**，美术 **CC0 1.0**，出自 [Patch](https://patch.gg/blendi/painted-valley) / `Majveia`。
